@@ -36,7 +36,8 @@ uv run hf download "$repo" \
   --revision "$rev" \
   --local-dir "$DEV_TASKS" \
   --include "$INCLUDE" \
-  --exclude 'tasks/*/tests/*' 'tasks/*/solution/*'
+  --exclude 'tasks/*/tests/*' \
+  --exclude 'tasks/*/solution/*'
 
 echo
 echo "== what was downloaded =="
