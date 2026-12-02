@@ -18,6 +18,11 @@ workspace/
 - `ple-lab-notebook` (canonical copy; mirrored in `ple-harness`): what to log after every run, and how.
 - `ple-writeup`: drafting the Kaggle Writeup and the final submission checklist.
 
+## vm/
+
+`vm/` holds the bash scripts for everything that runs (setup, task download, unit tests, `kit check`, evals). The laptop
+only edits code and uses git; run nothing there. See `vm/README.md` for the order. No keys in these scripts.
+
 ## Usage
 
 - Log a run from the `ple/` folder: `uv run --with pyyaml python ../ple-lab-notebook/log_run.py runs/<run> ../ple-lab-notebook "<variant>" "<served_via>" "<notes incl. SHA>"`
