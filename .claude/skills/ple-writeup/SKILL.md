@@ -38,7 +38,7 @@ Stage 1 is a qualification gate (Top 100 go to Stage 2), and ties in Stage 2 bre
   - (3) failure breakdown on the 29 dev tasks
 - [ ] **Commit SHA:** the 40-character SHA of `ple-harness` `main` (`git rev-parse HEAD`) is at the **top** of the writeup, and https://github.com/phucthaiv02/ple-harness is under **Project Links**.
 - [ ] **That commit contains:**
-  - `submission.yaml` with `model_api` set to one of the 8 `google-cloud/<id>` models
+  - `submission.yaml` with `model_api` set to one of the current `google-cloud/<id>` models (list in `ple/docs/models.md`; 11 as of 2026-12-02)
   - `serve.py` / `harness.py`
   - an Apache-2.0 or MIT `LICENSE`
   - unpacked `artifacts/` produced by `eval/run.py`
