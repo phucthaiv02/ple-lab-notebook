@@ -13,7 +13,7 @@
 #   NAME=value extra settings for the SERVE container, such as HARNESS_TOOLS=on or VISION=off. They are added to
 #              the `env:` block of submission.yaml in a throwaway copy, because that is the only way the kit
 #              passes settings to the server. The branch itself is not changed.
-# Optional shell variables: SERVED_VIA (default "deepseek-api"), EVAL_ARGS (extra eval/run.py flags, e.g. "--trials 1").
+# Optional shell variables: SERVED_VIA (default: the host of model_base_url), EVAL_ARGS (extra eval/run.py flags, e.g. "--trials 1").
 #
 # It runs: uv run python eval/run.py <copy> --env-file local.env --no-export --out runs/<variant>-<MMDD-HHMM> --tasks ...
 # --no-export keeps artifacts/ untouched. Then it runs log_run.py and prints the run name.
@@ -41,19 +41,23 @@ for kv in "${overrides[@]}"; do
 done
 [ -f "$PLE/local.env" ] || die "$PLE/local.env not found"
 
-# DeepSeek charges double at peak (weekdays 01-04 and 06-10 UTC): warn, do not stop.
-dow="$(date -u +%u)"; hour="$((10#$(date -u +%H)))"
-if [ "$dow" -le 5 ] && { { [ "$hour" -ge 1 ] && [ "$hour" -lt 4 ]; } || { [ "$hour" -ge 6 ] && [ "$hour" -lt 10 ]; }; }; then
-  echo "WARNING: this is DeepSeek peak time (prices double). Record 'peak' in the notes, or wait."
-  peak="peak"
-else
-  peak="off-peak"
-fi
-
 tree="$(make_worktree "$branch" "run-$variant")"
 trap 'drop_worktree "$tree"' EXIT
 sha="$(git -C "$tree" rev-parse HEAD)"
 echo "branch $branch @ $sha"
+
+# Who serves the model, from the entry's model_base_url.
+host="$(sed -n 's|^model_base_url:[[:space:]]*https\{0,1\}://\([^/[:space:]]*\).*|\1|p' "$tree/submission.yaml" | head -n1)"
+# DeepSeek's own API charges double at peak (weekdays 01-04 and 06-10 UTC): warn and note it, do not stop.
+price_note=""
+if [ "$host" = "api.deepseek.com" ]; then
+  dow="$(date -u +%u)"; hour="$((10#$(date -u +%H)))"
+  price_note="off-peak"
+  if [ "$dow" -le 5 ] && { { [ "$hour" -ge 1 ] && [ "$hour" -lt 4 ]; } || { [ "$hour" -ge 6 ] && [ "$hour" -lt 10 ]; }; }; then
+    echo "WARNING: this is DeepSeek peak time (prices double)."
+    price_note="peak"
+  fi
+fi
 
 if [ "${#overrides[@]}" -gt 0 ]; then
   # VERIFY ON VM: PyYAML round-trips submission.yaml (comments are dropped in this throwaway copy only)
@@ -98,8 +102,8 @@ fi
 
 echo "== log_run.py =="
 dirty="clean"; if [ "${#overrides[@]}" -gt 0 ]; then dirty="env overrides: ${overrides[*]}"; fi
-notes="branch=$branch sha=$sha $dirty tasks=$tasks $peak machine=$(hostname) vm"
-uv run --with pyyaml python "$NOTEBOOK/log_run.py" "runs/$run" "$NOTEBOOK" "$variant" "${SERVED_VIA:-deepseek-api}" "$notes"
+notes="branch=$branch sha=$sha $dirty tasks=$tasks $price_note machine=$(hostname) vm"
+uv run --with pyyaml python "$NOTEBOOK/log_run.py" "runs/$run" "$NOTEBOOK" "$variant" "${SERVED_VIA:-$host}" "$notes"
 
 echo
 echo "== proof of the active config (from the serve logs) =="
