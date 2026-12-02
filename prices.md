@@ -8,6 +8,14 @@
 | deepseek-flash (peak) | 0.30 | 0.006 | 1.20 | api-docs.deepseek.com | 2026-11-16 (verify) |
 | glm-5.3-flash | 0.15 | 0.03 | 0.50 | docs.z.ai | 2026-11-16 (verify) |
 
+## Dev endpoint actually used (api-sf1-cdn.deploy.com), given by the user 2026-12-02
+
+| model | input | cache read | output | source | checked |
+|---|---|---|---|---|---|
+| zai-org/glm-5.3-flash | 0.05 | 0.01 | 0.17 | user (provider price list) | 2026-12-02 |
+
+Use this row, not the docs.z.ai one above, for `cost_usd` of runs on this endpoint.
+
 ## Official Stage 2 pricing (fixed for the whole competition)
 
 USD / 1M tokens. Source: https://www.kaggle.com/competitions/physical-engineerings-last-exam/discussion/761530
