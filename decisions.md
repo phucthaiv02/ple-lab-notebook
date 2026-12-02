@@ -6,6 +6,13 @@
 
 ## 2026-12-02
 
+- **Dev model changed (user):** `openai-compatible/zai-org/glm-5.3-flash` at `https://api-sf1-cdn.deploy.com/api/v1`
+  (replaces DeepSeek). The endpoint takes `max_tokens` up to 16384, so `MAX_OUTPUT_TOKENS: "16384"` is set in
+  `submission.yaml` env on `exp/tools` (serve.py default is 32000). The judge falls back to the same model unless
+  `JUDGE_*` is set. Open: context window of this endpoint (COMPACT_AT_TOKENS is still 150000), whether it accepts
+  `reasoning_effort` (serve.py drops it if refused), and whether it accepts images (VISION stays off).
+  `main` still points at DeepSeek until the user decides; a baseline must use the same model as the comparison run.
+
 - **(a) artifacts/ model.** Kaggle Staff confirmed again (https://www.kaggle.com/competitions/physical-engineerings-last-exam/discussion/761330)
   that `artifacts/` may be generated with a cheap or local model, then `model_api` changed before submitting. The Writeup must
   state this clearly (which model and judge produced `artifacts/`). Staff will NOT help fix a harness that fails on the Stage 2
