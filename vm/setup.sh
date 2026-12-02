@@ -51,27 +51,36 @@ if ! command -v gh >/dev/null; then
   sudo apt-get install -y gh
 fi
 
-if ! gh auth status >/dev/null 2>&1; then
-  echo
-  echo "STOP: run 'gh auth login' (GitHub.com, HTTPS, login with a token or browser), then run setup.sh again."
-  echo "      The token needs access to the private repo phucthaiv02/ple-lab-notebook."
-  exit 1
+gh_ok=0
+if gh auth status >/dev/null 2>&1; then
+  gh_ok=1
+  gh auth setup-git
+else
+  echo "gh is not logged in: that is fine if ple-harness and ple-lab-notebook were copied to $ADK already (scp)."
+  echo "Otherwise run 'gh auth login' and re-run this script."
 fi
-gh auth setup-git
 
-echo "== clone repos into $ADK =="
-clone() {  # clone OWNER/REPO
-  local dir="$ADK/${1#*/}"
-  if [ -d "$dir/.git" ]; then
-    echo "$dir exists; pulling"
-    git -C "$dir" pull --ff-only
+echo "== repos in $ADK =="
+# ple is public: plain https. The two private repos need gh auth, or must already be in $ADK (copied from the laptop).
+if [ -d "$ADK/ple/.git" ]; then
+  git -C "$ADK/ple" pull --ff-only || echo "warning: could not pull ple"
+else
+  # ple/ may already hold local.env, so clone into a temp dir and move the .git over it
+  git clone https://github.com/google-research/ple "$ADK/ple.tmp"
+  cp -a "$ADK/ple.tmp/." "$ADK/ple/"
+  rm -rf "$ADK/ple.tmp"
+fi
+for repo in ple-harness ple-lab-notebook; do
+  if [ -d "$ADK/$repo/.git" ]; then
+    echo "$repo is there"
+    if [ "$gh_ok" = 1 ]; then git -C "$ADK/$repo" pull --ff-only || echo "warning: could not pull $repo"; fi
+  elif [ "$gh_ok" = 1 ]; then
+    gh repo clone "phucthaiv02/$repo" "$ADK/$repo"
   else
-    gh repo clone "$1" "$dir"
+    echo "STOP: $ADK/$repo is missing and gh is not logged in. scp it from the laptop, or run 'gh auth login'."
+    exit 1
   fi
-}
-clone google-research/ple
-clone phucthaiv02/ple-harness
-clone phucthaiv02/ple-lab-notebook
+done
 
 echo
 echo "== done =="
