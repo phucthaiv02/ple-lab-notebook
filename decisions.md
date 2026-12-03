@@ -6,6 +6,11 @@
 
 ## 2026-12-02
 
+- **First eval runs** (baseline-1202-0457, tools-on-1202-0859) on GCP VM `ple-vm` (project name-that-llm-514503,
+  e2-standard-8, us-central1-a; stopped on 2026-12-03). Full run folders are on the laptop in `ple/runs/` (not committed).
+  `eval/run.py` used dataset commit 9ca4de831267 (latest), while `fetch_dev_tasks.sh` (unit tests) uses the pinned
+  `tasks_revision` b3857a3. `exp/tools` unit tests (22), `kit check` on both branches: passed on the VM.
+
 - **Dev model changed (user):** `openai-compatible/zai-org/glm-5.3-flash` at `https://api-sf1-cdn.deploy.com/api/v1`
   (replaces DeepSeek) on both `main` and `exp/tools`, so the baseline and the comparison use the same model.
   User-confirmed: context window 1M, accepts images (`VISION: "on"`; only used with `HARNESS_TOOLS=on`).

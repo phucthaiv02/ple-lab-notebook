@@ -1,0 +1,52 @@
+{
+  "submission": "ple-harness",
+  "model": "openai-compatible/zai-org/glm-5.3-flash",
+  "score": 0.210458,
+  "complete": true,
+  "unmeasured": [],
+  "judge_model": "zai-org/glm-5.3-flash",
+  "date": "2026-12-02T13:04:21Z",
+  "submission_dir": "/home/tes/ADK/worktrees/run-tools-on",
+  "model_base_url": null,
+  "no_export": true,
+  "tasks_repo": "google/physical-engineerings-last-exam",
+  "tasks_revision": "9ca4de831267dd81750f958c6c6c58df6407104b",
+  "tasks": [
+    {
+      "id": "wind-diaphragm-shear",
+      "score": 0.187302,
+      "reward": 0.187302,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 7537,
+      "trial": "attempt1/jobs/dev/wind-diaphragm-shear__o8y3m43",
+      "tokens": {
+        "input": 76866516,
+        "cache": 72403712,
+        "output": 262778
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "seismic-diaphragm-shear",
+      "score": 0.233613,
+      "reward": 0.233613,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 6940,
+      "trial": "attempt1/jobs/dev/seismic-diaphragm-shear__V4EQ74p",
+      "tokens": {
+        "input": 53694945,
+        "cache": 49831936,
+        "output": 525768
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    }
+  ]
+}

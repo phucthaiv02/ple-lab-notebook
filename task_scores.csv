@@ -1,0 +1,5 @@
+run,task,domain,grading,score,measured,kind,status,seconds,in_tok,cache_tok,out_tok
+baseline-1202-0457,wind-diaphragm-shear,Structural engineering,checks,0.155556,True,ok,ok,6823,64983025,61489408,375900
+baseline-1202-0457,seismic-diaphragm-shear,Structural engineering,checks,0.205042,True,ok,ok,7375,56207677,52236032,546618
+tools-on-1202-0859,wind-diaphragm-shear,Structural engineering,checks,0.187302,True,ok,ok,7537,76866516,72403712,262778
+tools-on-1202-0859,seismic-diaphragm-shear,Structural engineering,checks,0.233613,True,ok,ok,6940,53694945,49831936,525768
